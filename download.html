@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>下載 Rise Wallet — 更懂 TRON 生態的錢包</title>
+<meta name="description" content="下載 Rise Wallet — 圍繞 TRON 資產管理與能量服務深度優化。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0A0E1A;--bg2:#0F1629;--bg-card:#111827;--bg-card-hover:#1A2236;
+--text:#F0F2F8;--text-sub:#8B95B0;--text-dim:#5A6380;
+--accent:#3B82F6;--accent-glow:rgba(59,130,246,.15);--accent-light:#60A5FA;
+--border:rgba(255,255,255,.06);
+--radius:16px;--radius-sm:12px;--radius-pill:100px;
+--font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 40px}
+
+/* Nav */
+.nav{position:fixed;top:0;left:0;width:100%;z-index:999;padding:16px 0;background:rgba(10,14,26,.92);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--border)}
+.nav .container{display:flex;align-items:center;justify-content:space-between}
+.nav-brand{font-size:20px;font-weight:800;letter-spacing:-.5px}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-icon{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:var(--text-sub);transition:background .2s;cursor:pointer}
+.nav-icon:hover{background:rgba(255,255,255,.12);color:var(--text)}
+.lang-wrap{position:relative}
+.lang-btn{padding:8px 14px;border-radius:var(--radius-sm);background:rgba(255,255,255,.06);font-size:13px;font-weight:500;color:var(--text-sub);cursor:pointer;border:none;display:flex;align-items:center;gap:6px;transition:background .2s}
+.lang-btn:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.lang-drop{position:absolute;top:calc(100% + 8px);right:0;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 0;min-width:140px;display:none;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.lang-drop.open{display:block}
+.lang-drop a{display:block;padding:10px 16px;font-size:13px;color:var(--text-sub);transition:background .15s}
+.lang-drop a:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.nav-back{padding:10px 24px;border-radius:var(--radius-pill);background:rgba(255,255,255,.06);color:var(--text);font-size:14px;font-weight:600;transition:background .2s;border:1px solid var(--border)}
+.nav-back:hover{background:rgba(255,255,255,.1)}
+
+/* Page */
+.dl-page{padding:120px 0 80px}
+.dl-page .container{max-width:960px}
+.dl-header{text-align:center;margin-bottom:48px}
+.dl-header h1{font-size:40px;font-weight:800;margin-bottom:12px;letter-spacing:-.5px}
+.dl-header p{font-size:16px;color:var(--text-sub)}
+
+/* Tabs */
+.dl-tabs{display:flex;justify-content:center;gap:4px;background:var(--bg-card);border-radius:var(--radius-sm);padding:4px;margin:0 auto 48px;max-width:260px;border:1px solid var(--border)}
+.dl-tab{flex:1;padding:12px;text-align:center;font-size:15px;font-weight:600;border-radius:8px;cursor:pointer;transition:all .2s;color:var(--text-sub)}
+.dl-tab.active{background:var(--accent);color:#fff}
+
+/* Content */
+.dl-content{display:none;align-items:center;gap:60px}
+.dl-content.active{display:flex}
+.dl-phone{flex:0 0 280px}
+.dl-phone-frame{width:280px;height:540px;border-radius:36px;background:#181E2E;border:2px solid rgba(255,255,255,.08);overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.dl-phone-screen{position:absolute;inset:8px;border-radius:28px;background:#0F172A;padding:20px 16px;display:flex;flex-direction:column}
+.dl-info{flex:1}
+.dl-info h2{font-size:28px;font-weight:800;margin-bottom:12px}
+.dl-info p{font-size:15px;color:var(--text-sub);line-height:1.7;margin-bottom:28px}
+.dl-action-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:var(--radius-sm);background:var(--accent);color:#fff;font-size:16px;font-weight:600;transition:background .2s;margin-bottom:20px}
+.dl-action-btn:hover{background:#2563EB}
+.dl-qr{margin-top:20px}
+.dl-qr-box{width:140px;height:140px;border-radius:var(--radius-sm);background:#fff;padding:12px;margin-bottom:8px}
+.dl-qr-placeholder{width:100%;height:100%;background:repeating-conic-gradient(#333 0% 25%,#fff 0% 50%) 50%/8px 8px;border-radius:4px}
+.dl-qr-label{font-size:12px;color:var(--text-sub)}
+
+/* Warning */
+.dl-warn{margin-top:56px;padding:24px;border-radius:var(--radius);background:var(--bg-card);border:1px solid var(--border)}
+.dl-warn h3{font-size:16px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.dl-warn h3 svg{color:#FBBF24}
+.dl-warn ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.dl-warn li{font-size:14px;color:var(--text-sub);padding-left:16px;position:relative}
+.dl-warn li::before{content:'';position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:rgba(251,191,36,.4)}
+
+/* Version */
+.dl-version{margin-top:20px;font-size:13px;color:var(--text-dim)}
+
+/* Phone content helpers */
+.ps-status{display:flex;justify-content:space-between;font-size:11px;color:var(--text-sub);margin-bottom:14px}
+.ps-balance{text-align:center;margin-bottom:16px}
+.ps-balance .big{font-size:28px;font-weight:800}.ps-balance .sm{font-size:12px;color:var(--text-sub);margin-top:2px}
+.ps-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03);margin-bottom:8px}
+.ps-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.ps-row-info{flex:1}.ps-row-name{font-size:12px;font-weight:600}.ps-row-sub{font-size:10px;color:var(--text-dim)}
+.ps-row-val{text-align:right;font-size:12px;font-weight:600}
+
+/* Footer */
+footer{padding:40px 0 24px;border-top:1px solid var(--border)}
+footer .container{display:flex;justify-content:space-between;align-items:center}
+.footer-brand{font-size:15px;font-weight:700}.footer-brand span{color:var(--text-dim);font-weight:400;font-size:12px;margin-left:8px}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:13px;color:var(--text-sub);transition:color .2s}
+.footer-links a:hover{color:var(--text)}
+
+@media(max-width:900px){
+.dl-content.active{flex-direction:column;text-align:center}
+.dl-phone{flex:none}.container{padding:0 20px}
+.dl-header h1{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav">
+<div class="container">
+  <a href="index.html" class="nav-brand">Rise Wallet</a>
+  <div class="nav-right">
+    <a href="https://t.me/RiseWallet" target="_blank" class="nav-icon" title="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" style="width:18px"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0h-.056zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.492-1.302.48-.428-.012-1.252-.242-1.865-.442-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+    <div class="lang-wrap">
+      <button class="lang-btn" onclick="this.nextElementSibling.classList.toggle('open')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        中文
+      </button>
+      <div class="lang-drop"><a href="#">简体中文</a><a href="#">繁體中文</a><a href="#">English</a></div>
+    </div>
+    <a href="index.html" class="nav-back">← 返回官網</a>
+  </div>
+</div>
+</nav>
+
+<!-- Download Page -->
+<div class="dl-page">
+<div class="container">
+  <div class="dl-header">
+    <h1>下載 Rise Wallet</h1>
+    <p>選擇適合您設備的版本</p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="dl-tabs">
+    <div class="dl-tab active" onclick="switchPlatform('ios')">iOS</div>
+    <div class="dl-tab" onclick="switchPlatform('android')">Android</div>
+  </div>
+
+  <!-- iOS -->
+  <div class="dl-content active" id="dl-ios">
+    <div class="dl-phone">
+      <div class="dl-phone-frame">
+        <div class="dl-phone-screen">
+          <div class="ps-status"><span>9:41</span><span>Rise Wallet</span><span>●●●</span></div>
+          <div class="ps-balance"><div class="big">$12,580.36</div><div class="sm">總資產</div></div>
+          <div class="ps-row"><div class="ps-dot" style="background:rgba(235,0,41,.12);color:#EB0029">T</div><div class="ps-row-info"><div class="ps-row-name">TRX</div><div class="ps-row-sub">TRON</div></div><div class="ps-row-val">8,250</div></div>
+          <div class="ps-row"><div class="ps-dot" style="background:rgba(38,161,123,.12);color:#26A17B">U</div><div class="ps-row-info"><div class="ps-row-name">USDT</div><div class="ps-row-sub">TRC-20</div></div><div class="ps-row-val">10,038</div></div>
+          <div class="ps-row"><div class="ps-dot" style="background:rgba(59,130,246,.12);color:#3B82F6">⚡</div><div class="ps-row-info"><div class="ps-row-name">TRON 能量</div><div class="ps-row-sub">可用 65,000</div></div><div class="ps-row-val" style="color:#4ADE80">充足</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="dl-info">
+      <h2>Rise Wallet iOS 客戶端</h2>
+      <p>適用於 iPhone 設備，圍繞 TRON 資產管理與能量服務提供更清晰的使用體驗。</p>
+      <a href="#" class="dl-action-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83"/><path d="M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11"/></svg>
+        App Store 下載
+      </a>
+      <div class="dl-qr">
+        <div class="dl-qr-box"><div class="dl-qr-placeholder"></div></div>
+        <div class="dl-qr-label">掃碼下載 iOS 版本</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Android -->
+  <div class="dl-content" id="dl-android">
+    <div class="dl-phone">
+      <div class="dl-phone-frame">
+        <div class="dl-phone-screen">
+          <div class="ps-status"><span>9:41</span><span>Rise Wallet</span><span>●●●</span></div>
+          <div class="ps-balance"><div class="big">$12,580.36</div><div class="sm">總資產</div></div>
+          <div class="ps-row"><div class="ps-dot" style="background:rgba(235,0,41,.12);color:#EB0029">T</div><div class="ps-row-info"><div class="ps-row-name">TRX</div><div class="ps-row-sub">TRON</div></div><div class="ps-row-val">8,250</div></div>
+          <div class="ps-row"><div class="ps-dot" style="background:rgba(38,161,123,.12);color:#26A17B">U</div><div class="ps-row-info"><div class="ps-row-name">USDT</div><div class="ps-row-sub">TRC-20</div></div><div class="ps-row-val">10,038</div></div>
+          <div class="ps-row"><div class="ps-dot" style="background:rgba(59,130,246,.12);color:#3B82F6">⚡</div><div class="ps-row-info"><div class="ps-row-name">TRON 能量</div><div class="ps-row-sub">可用 65,000</div></div><div class="ps-row-val" style="color:#4ADE80">充足</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="dl-info">
+      <h2>Rise Wallet Android 客戶端</h2>
+      <p>適用於 Android 設備，幫助用戶更高效地完成 TRON 資產查看、轉帳收款與能量相關操作。</p>
+      <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+        <a href="#" class="dl-action-btn" style="margin:0">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-1.4l2.438 1.41a1 1 0 010 1.732l-2.126 1.227-2.544-2.544 2.232-1.825zM5.864 3.455L16.8 9.788l-2.302 2.302-8.634-8.635z"/></svg>
+          Google Play
+        </a>
+        <a href="#" class="dl-action-btn" style="margin:0;background:var(--bg-card);border:1px solid var(--border)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          APK 下載
+        </a>
+      </div>
+      <div class="dl-qr">
+        <div class="dl-qr-box"><div class="dl-qr-placeholder"></div></div>
+        <div class="dl-qr-label">掃碼下載 Android 版本</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Warning -->
+  <div class="dl-warn">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>官方下載提醒</h3>
+    <ul>
+      <li>請通過 Rise Wallet 官方渠道下載安裝應用</li>
+      <li>請妥善保管助記詞、私鑰與錢包密碼</li>
+      <li>謹防仿冒網站與非官方安裝包</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<!-- Footer -->
+<footer>
+<div class="container">
+  <div class="footer-brand">Rise Wallet <span>© 2024 All rights reserved.</span></div>
+  <div class="footer-links">
+    <a href="#">隱私政策</a>
+    <a href="#">用戶協議</a>
+    <a href="#">聯繫我們</a>
+  </div>
+</div>
+</footer>
+
+<script>
+document.addEventListener('click',e=>{if(!e.target.closest('.lang-wrap'))document.querySelectorAll('.lang-drop').forEach(d=>d.classList.remove('open'))});
+function switchPlatform(p){
+  document.querySelectorAll('.dl-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.dl-content').forEach(c=>c.classList.remove('active'));
+  if(p==='ios'){document.querySelectorAll('.dl-tab')[0].classList.add('active');document.getElementById('dl-ios').classList.add('active')}
+  else{document.querySelectorAll('.dl-tab')[1].classList.add('active');document.getElementById('dl-android').classList.add('active')}
+}
+</script>
+</body>
+</html>
